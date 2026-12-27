@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fino Sabor Cearense</title>
+<meta name="description" content="Rodízio de camarão, caranguejada e comida cearense em Flores, Manaus. Segunda a sábado, das 18h às 23h. Reserve pelo WhatsApp (92) 98251-2101.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c0a07">
+<meta property="og:title" content="Fino Sabor Cearense">
+<meta property="og:description" content="Rodízio de camarão, caranguejada e os sabores do Ceará em Manaus.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://priscillamaclara561-cmd.github.io/finosabor/img/rodizio.webp">
+<link rel="icon" href="img/logo.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <a href="#inicio" class="marca"><img src="img/logo.webp" alt="Fino Sabor Cearense, início" width="640" height="320"></a>
+  <nav aria-label="Principal">
+    <a href="#rodizio">Rodízio</a><a href="#em-casa">Em casa</a><a href="#cardapio">Cardápio</a><a href="#congelados">Congelados</a><a href="#ambiente">Ambiente</a><a href="#onde">Onde estamos</a>
+  </nav>
+  <a class="btn ouro" href="#reserva">Reservar mesa</a>
+</header>
+
+<main>
+<section class="capa" id="inicio">
+  <video id="video-prato" src="img/capa.mp4" poster="img/capa.webp" autoplay muted loop playsinline aria-label="Pratos do rodízio: camarão ao alho e óleo, vatapá, camarão empanado e pastéis"></video>
+  <img id="capa-animada" alt="" hidden>
+  <button type="button" id="tocar" aria-label="Pausar vídeo"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path id="tocar-icone" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><span id="tocar-texto">Pausar</span></button>
+  <div class="capa-texto">
+    <h1>Camarão à vontade. <em>O tempero do Ceará.</em></h1>
+    <p>Rodízio de camarão, caranguejada e os sabores do Nordeste, à mesa em Flores, Manaus.</p>
+    <p class="preco-hoje"><span id="rotulo-hoje">Rodízio promocional</span> <strong data-t="rodizio">R$ 69,99</strong> <span>por pessoa</span></p>
+    <div class="botoes">
+      <a class="btn ouro" href="#reserva">Reservar mesa</a>
+      <a class="btn vazado" href="#cardapio">Ver cardápio</a>
+    </div>
+  </div>
+</section>
+<div class="faixa"><p id="aberto">Segunda a sábado, das 18h às 23h</p><p>Av. Prof. Nilton Lins, 219, Flores</p><p>Cenas reais do nosso rodízio</p></div>
+
+<section class="rodizio" id="rodizio">
+  <img class="fundo" data-f="rodizio" src="img/rodizio.webp" alt="Camarão empanado, camarão ao alho e óleo e pastéis servidos com molho rosé" width="1440" height="1180" loading="lazy">
+  <div class="rodizio-texto">
+    <h2>Um rodízio para <em>repetir sem pressa.</em></h2>
+    <p>Dez preparos de camarão e frutos do mar, servidos à vontade. Bebidas à parte.</p>
+    <div class="dias">
+      <div><span>Preço promocional único</span><strong data-t="rodizio">R$ 69,99</strong><span>por pessoa, de segunda a sábado</span></div>
+    </div>
+    <ul class="preparos">
+      <li>Camarão empanado</li><li>Camarão ao alho e óleo</li><li>Risoto de camarão</li><li>Vatapá de camarão</li><li>Farofa de camarão</li>
+      <li>Penne ao molho branco</li><li>Espaguete alho e óleo</li><li>Bolinho de camarão</li><li>Pastel de camarão</li><li>Pastel de caranguejo</li>
+    </ul>
+    <p class="criancas"><strong>Crianças:</strong> até 3 anos, grátis. De 4 a 7 anos, metade do valor. A partir de 8 anos, valor integral.</p>
+    <a class="btn ouro" href="#reserva">Reservar mesa</a>
+  </div>
+</section>
+
+<section class="em-casa" id="em-casa">
+  <figure><img data-f="em-casa" src="img/rodizio-em-casa.webp" alt="Potes de vatapá, penne e risoto com camarão empanado e pastéis" width="482" height="848" loading="lazy"><figcaption>Imagem ilustrativa</figcaption></figure>
+  <div class="em-casa-texto">
+    <h2>Rodízio <em>em casa.</em></h2>
+    <p>Os sabores do nosso rodízio com entrega em Manaus.</p>
+    <p class="valor"><span data-t="em-casa">R$ 139,99</span> <small>para 2 pessoas</small></p>
+    <ul class="preparos">
+      <li>Camarão empanado</li><li>Camarão ao alho e óleo</li><li>Risoto de camarão</li><li>Farofa de camarão</li>
+      <li>Penne com camarão ao molho branco</li><li>Vatapá</li><li>Pastéis de camarão</li><li>Pastéis de caranguejo</li>
+    </ul>
+    <a class="btn ouro" target="_blank" rel="noopener" data-zap="Olá! Quero pedir o Rodízio em Casa para 2 pessoas, de {em-casa}." href="https://wa.me/5592982512101">Pedir no WhatsApp</a>
+  </div>
+</section>
+
+<section class="destaques">
+  <h2>Escolhas da casa, <em>do mar ao sertão.</em></h2>
+  <div class="trio">
+    <article><img data-f="d1" src="img/prato-01.webp" alt="Festival de camarão" loading="lazy"><div><h3 data-t="d1-nome">Festival de camarão</h3><p data-t="d1-texto">Para 2 pessoas, com camarão em vários preparos, casquinha e pastéis.</p><p class="custo"><b data-t="d1-preco">R$ 149,99</b></p><a class="btn vazado" href="#cardapio" data-cat="festival">Ver festival</a></div></article>
+    <article><img data-f="d2" src="img/caranguejada.webp" alt="Caranguejada com caldo e cheiro-verde" loading="lazy"><div><h3 data-t="d2-nome">Caranguejada Cearense</h3><p data-t="d2-texto">De segunda a sábado, com caldo e cheiro-verde. São 4 unidades, também com entrega em casa.</p><p class="custo"><b data-t="d2-preco">R$ 80,00</b></p><a class="btn vazado" href="#cardapio" data-cat="mar">Ver frutos do mar</a></div></article>
+    <article><img data-f="d3" src="img/prato-20.webp" alt="Carne de sol nordestina" loading="lazy"><div><h3 data-t="d3-nome">Carne de sol</h3><p data-t="d3-texto">Baião, queijo coalho, macaxeira, batata, farofa e vinagrete.</p><p class="custo"><b data-t="d3-preco">R$ 119,99</b></p><a class="btn vazado" href="#cardapio" data-cat="ceara">Ver sabores do Ceará</a></div></article>
+  </div>
+</section>
+
+<section class="cardapio" id="cardapio">
+  <div class="cabeca">
+    <h2>Nosso <em>cardápio.</em></h2>
+    <label class="busca"><span>Buscar prato</span><input id="busca" type="search" placeholder="Ex.: camarão, picanha, caranguejo" autocomplete="off"></label>
+  </div>
+  <div class="abas" id="abas" role="group" aria-label="Categorias"></div>
+  <p class="conta" id="conta" aria-live="polite"></p>
+  <div class="grade" id="grade"></div>
+  <p class="nota">Extra de 100 g de camarão no seu executivo: R$ 19,99. Algumas fotos são ilustrativas. Consulte disponibilidade e alergênicos pelo WhatsApp.</p>
+</section>
+
+<section class="congelados" id="congelados">
+  <div class="cabeca">
+    <h2>Leve para <em>a sua ceia.</em></h2>
+    <p>Congelados da nossa loja Fino Sabor Cearense Frutos do Mar, para você preparar em casa.</p>
+  </div>
+  <div class="produtos">
+    <article>
+      <img data-f="c1" src="img/saco.webp" alt="Sacos de frutos do mar congelados" loading="lazy">
+      <div><h3 data-t="c1-nome">Saco Frutos do Mar</h3><p data-t="c1-texto">Para 2 pessoas. Você leva congelado e prepara em casa.</p>
+      <p class="valor" data-t="c1-preco">R$ 150,00</p>
+      <a class="btn vazado" target="_blank" rel="noopener" data-zap="Olá! Quero {c1-nome}, de {c1-preco}." href="https://wa.me/5592982512101">Pedir no WhatsApp</a></div>
+    </article>
+    <article>
+      <img data-f="c2" src="img/bacalhau.webp" alt="Bacalhau assado com batatas, ovos e azeitonas" loading="lazy">
+      <div><h3 data-t="c2-nome">Filé de bacalhau Saithe</h3><p data-t="c2-texto">Congelado, com pele, em pacote de 1 kg. Prato pronto em imagem ilustrativa.</p>
+      <p class="valor"><span data-t="c2-preco">R$ 149,99</span> <small>o kg</small></p>
+      <a class="btn vazado" target="_blank" rel="noopener" data-zap="Olá! Quero {c2-nome}, de {c2-preco} o kg." href="https://wa.me/5592982512101">Pedir no WhatsApp</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="ambiente" id="ambiente">
+  <div class="cabeca">
+    <h2>Uma noite <em>no nosso deck.</em></h2>
+    <p>Mesas ao ar livre, luzes acesas e espaço para juntar família e amigos em volta do camarão.</p>
+  </div>
+  <div class="fotos">
+    <img data-f="fachada" src="img/fachada.webp" alt="Fachada do Fino Sabor Cearense iluminada à noite" width="1536" height="1100" loading="lazy">
+    <img data-f="deck" src="img/deck.webp" alt="Deck de madeira com mesas e cordão de luzes" width="1000" height="1250" loading="lazy">
+    <img data-f="deck-luzes" src="img/deck-luzes.webp" alt="Vista do deck iluminado ao anoitecer" width="1106" height="796" loading="lazy">
+  </div>
+</section>
+
+<section class="reserva" id="reserva">
+  <div>
+    <h2>Reserve <em>sua mesa.</em></h2>
+    <p>Preencha e toque no botão. A mensagem abre pronta no WhatsApp e a equipe confirma a sua mesa.</p>
+    <p class="fone"><a target="_blank" rel="noopener" href="https://wa.me/5592982512101">(92) 98251-2101</a></p>
+    <p>Atendimento de segunda a sábado, das 18h às 23h. Em feriados, confirme o horário antes.</p>
+  </div>
+  <form id="form-reserva" novalidate>
+    <label for="r-nome">Seu nome<input id="r-nome" autocomplete="name" maxlength="80"></label>
+    <div class="dupla">
+      <label for="r-data">Data<input id="r-data" type="date"></label>
+      <label for="r-hora">Horário<select id="r-hora"></select></label>
+    </div>
+    <label for="r-pessoas">Quantas pessoas<select id="r-pessoas"></select></label>
+    <label for="r-obs">Observação (opcional)<input id="r-obs" maxlength="160" placeholder="Aniversário, cadeira de bebê..."></label>
+    <p class="erro" id="erro" role="alert"></p>
+    <a class="btn ouro" id="enviar" target="_blank" rel="noopener" href="https://wa.me/5592982512101">Enviar pelo WhatsApp</a>
+  </form>
+</section>
+
+<section class="onde" id="onde">
+  <h2>Onde <em>estamos.</em></h2>
+  <div class="locais">
+    <article><h3>Restaurante</h3>
+      <p>Av. Prof. Nilton Lins, 219, Flores<br>Entrada do Rancho Sertanejo<br>Manaus, AM</p>
+      <p>Segunda a sábado, das 18h às 23h</p>
+      <a class="btn vazado" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Fino+Sabor+Cearense+Av+Prof+Nilton+Lins+219+Flores+Manaus+AM">Abrir no Google Maps</a></article>
+    <article><h3>Loja de congelados</h3>
+      <p>Rua Hokkaido, 9, Parque 10<br>Manaus, AM</p>
+      <p>Confirme o horário pelo WhatsApp</p>
+      <a class="btn vazado" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Fino+Sabor+Cearense+Frutos+do+Mar+Rua+Hokkaido+9+Parque+10+Manaus+AM">Abrir no Google Maps</a></article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.webp" alt="Fino Sabor Cearense" width="640" height="320" loading="lazy">
+  <p><a target="_blank" rel="noopener" href="https://www.instagram.com/finosaborcearense/">@finosaborcearense</a><br><a target="_blank" rel="noopener" href="https://wa.me/5592982512101">WhatsApp (92) 98251-2101</a></p>
+  <p>© 2026 Fino Sabor Cearense</p>
+</footer>
+
+<nav class="barra" aria-label="Atalhos">
+  <a href="#cardapio">Cardápio</a><a href="#reserva" class="forte">Reservar</a><a target="_blank" rel="noopener" href="https://wa.me/5592982512101">WhatsApp</a>
+</nav>
+
+<dialog id="janela" aria-labelledby="j-nome">
+  <button type="button" id="j-fechar" aria-label="Fechar">×</button>
+  <img id="j-foto" alt="">
+  <div><p id="j-cat"></p><h2 id="j-nome"></h2><p id="j-desc"></p><p class="custo" id="j-preco"></p>
+  <a class="btn ouro" id="j-zap" target="_blank" rel="noopener" href="#">Pedir no WhatsApp</a></div>
+</dialog>
+
+<script type="application/json" id="dados">{
+"textos":{},
+"fotos":{},
+"pratos":[
+{"id":"p01","cat":"festival","nome":"Festival de camarão","desc":"Serve 2 pessoas. Camarão ao alho e óleo, camarão empanado, risoto, penne ao molho branco, casquinha de caranguejo, vatapá e pastéis de camarão e caranguejo.","preco":"R$ 149,99","foto":"img/prato-01.webp"},
+{"id":"p02","cat":"rodizio","nome":"Rodízio de camarão e frutos do mar","desc":"À vontade: camarão empanado e ao alho e óleo, risoto, penne ao molho branco, espaguete alho e óleo com camarão, vatapá, farofa de camarão, bolinho de camarão e pastéis de camarão e de caranguejo. Bebidas à parte.","preco":"{rodizio}","foto":"img/prato-02.webp"},
+{"id":"p49","cat":"rodizio","nome":"Rodízio em casa","desc":"Para 2 pessoas, com entrega em Manaus. Camarão empanado, camarão ao alho e óleo, risoto, farofa de camarão, penne ao molho branco, vatapá e pastéis de camarão e de caranguejo.","preco":"R$ 139,99","foto":"img/prato-49.webp"},
+{"id":"p03","cat":"mar","nome":"Caranguejada Cearense","desc":"4 unidades. De segunda a sábado.","preco":"R$ 80,00","foto":"img/prato-03.webp"},
+{"id":"p04","cat":"mar","nome":"Combo Fantástico","desc":"1 kg de camarão ao alho e óleo + 3 caranguejos toc toc.","preco":"R$ 149,99","foto":"img/prato-04.webp"},
+{"id":"p05","cat":"mar","nome":"Camarão ao alho e óleo","desc":"Serve 2 pessoas. Porção de 500 g ou de 1 kg.","preco":"500 g R$ 69,99 | 1 kg R$ 119,99","foto":"img/prato-05.webp"},
+{"id":"p06","cat":"mar","nome":"Camarão empanado","desc":"Serve 2 pessoas. 20 unidades.","preco":"R$ 99,99","foto":"img/prato-06.webp"},
+{"id":"p07","cat":"mar","nome":"Combo de camarão","desc":"Para 2 pessoas: alho e óleo + empanado, arroz, molho rosé e farofa.","preco":"R$ 109,99","foto":"img/prato-07.webp"},
+{"id":"p08","cat":"mar","nome":"Camarão na manteiga","desc":"Serve 2 pessoas. 500 g, com arroz, macaxeira e farofa.","preco":"R$ 99,99","foto":"img/prato-08.webp"},
+{"id":"p09","cat":"mar","nome":"Risoto de camarão","desc":"Serve 2 pessoas. Arroz cremoso de camarão.","preco":"R$ 89,99","foto":"img/prato-09.webp"},
+{"id":"p10","cat":"mar","nome":"Bobó ou moqueca de camarão","desc":"Serve 2 pessoas. Arroz branco e farofa.","preco":"R$ 99,99","foto":"img/prato-10.webp"},
+{"id":"p11","cat":"mar","nome":"Camarão à parmegiana","desc":"Serve 2 pessoas. Arroz branco e molho do chef.","preco":"R$ 99,99","foto":"img/prato-11.webp"},
+{"id":"p12","cat":"mar","nome":"Casquinha de caranguejo","desc":"Serve 2 pessoas. 500 g, com arroz e farofa.","preco":"R$ 99,99","foto":"img/prato-12.webp"},
+{"id":"p13","cat":"mar","nome":"Camarão ao molho branco","desc":"Serve 2 pessoas. Arroz branco e farofa.","preco":"R$ 89,99","foto":"img/prato-13.webp"},
+{"id":"p14","cat":"entradas","nome":"Batata frita ou macaxeira frita","desc":"Porção.","preco":"R$ 35,00","foto":"img/prato-14.webp"},
+{"id":"p15","cat":"entradas","nome":"Patinha de caranguejo","desc":"12 unidades.","preco":"R$ 59,99","foto":"img/prato-15.webp"},
+{"id":"p16","cat":"entradas","nome":"Pastéis","desc":"12 unidades. Camarão, carne de sol, caranguejo ou queijo.","preco":"R$ 39,99","foto":"img/prato-16.webp"},
+{"id":"p17","cat":"entradas","nome":"Bolinhos","desc":"12 unidades. Queijo ou camarão.","preco":"R$ 39,99","foto":"img/prato-17.webp"},
+{"id":"p18","cat":"entradas","nome":"Isca de carne de sol","desc":"Fritas e queijo coalho.","preco":"R$ 69,99","foto":"img/prato-18.webp"},
+{"id":"p19","cat":"entradas","nome":"Camarão recheado","desc":"12 unidades. Salmão ou camarão.","preco":"R$ 69,99","foto":"img/prato-19.webp"},
+{"id":"p20","cat":"ceara","nome":"Carne de sol nordestina","desc":"Serve 2 pessoas ou mais. Baião, queijo coalho, macaxeira, batata, farofa e vinagrete.","preco":"R$ 119,99","foto":"img/prato-20.webp"},
+{"id":"p21","cat":"ceara","nome":"Buchada de bode","desc":"Serve 2 pessoas ou mais. Arroz branco e farofa de cuscuz.","preco":"R$ 79,99","foto":"img/prato-21.webp"},
+{"id":"p22","cat":"ceara","nome":"Carneiro guisado","desc":"Serve 2 pessoas ou mais. Arroz branco e farofa de cuscuz.","preco":"R$ 79,99","foto":"img/prato-22.webp"},
+{"id":"p23","cat":"ceara","nome":"Especial de picanha","desc":"Serve 2 pessoas ou mais. Arroz branco, batata frita, vinagrete e farofa.","preco":"R$ 129,99","foto":"img/prato-23.webp"},
+{"id":"p24","cat":"ceara","nome":"Galinha caipira","desc":"A inteira serve 3 a 4 pessoas, com arroz branco, ovo cozido, macarrão e farofa.","preco":"Inteira R$ 139,99 | Meia R$ 79,99","foto":"img/prato-24.webp"},
+{"id":"p25","cat":"ceara","nome":"Combo de carnes do Ceará","desc":"Serve 2 pessoas. Picanha, carne de sol, baião, macaxeira, queijo coalho, farofa e vinagrete.","preco":"R$ 119,99","foto":"img/prato-25.webp"},
+{"id":"p26","cat":"ceara","nome":"Mistão da Fino","desc":"Serve 3 a 4 pessoas. Picanha, carne de sol, peito de frango, linguiça, arroz, baião, queijo coalho, macaxeira, batata, farofa e vinagrete.","preco":"R$ 159,99","foto":"img/prato-26.webp"},
+{"id":"p27","cat":"exec-mar","nome":"Camarão ao alho e óleo","desc":"100 g. Arroz, farofa e batatas fritas.","preco":"R$ 59,99","foto":"img/prato-27.webp"},
+{"id":"p28","cat":"exec-mar","nome":"Camarão na manteiga","desc":"Arroz, macaxeira, farofa e batata frita.","preco":"R$ 59,99","foto":"img/prato-28.webp"},
+{"id":"p29","cat":"exec-mar","nome":"Camarão empanado","desc":"Arroz, batata frita e molho rosé.","preco":"R$ 59,99","foto":"img/prato-29.webp"},
+{"id":"p30","cat":"exec-mar","nome":"Camarão ao molho branco","desc":"100 g. Arroz, farofa e batatas fritas.","preco":"R$ 59,99","foto":"img/prato-30.webp"},
+{"id":"p31","cat":"exec-mar","nome":"Carne de caranguejo","desc":"Arroz, farofa e batatas fritas.","preco":"R$ 59,99","foto":"img/prato-31.webp"},
+{"id":"p32","cat":"exec-mar","nome":"Delícias de caranguejo","desc":"Casquinha + patinha. Arroz, molho rosé, limão e farofa.","preco":"R$ 59,99","foto":"img/prato-32.webp"},
+{"id":"p33","cat":"exec-mar","nome":"Quarteto fantástico de camarão","desc":"5 camarões ao alho e óleo, 5 empanados, farofa e vatapá.","preco":"R$ 69,99","foto":"img/prato-33.webp"},
+{"id":"p34","cat":"exec-mar","nome":"Mix do mar cearense","desc":"Alho e óleo com carne de caranguejo. Arroz, farofa e batatas fritas.","preco":"R$ 59,99","foto":"img/prato-34.webp"},
+{"id":"p35","cat":"exec-mar","nome":"Strogonoff de camarão","desc":"Arroz, farofa e batatas fritas.","preco":"R$ 59,99","foto":"img/prato-35.webp"},
+{"id":"p36","cat":"exec","nome":"Carne de sol","desc":"Arroz branco, batatas fritas e farofa.","preco":"R$ 59,99","foto":"img/prato-36.webp"},
+{"id":"p37","cat":"exec","nome":"Picanha maturatta","desc":"150 g. Arroz branco, batatas fritas e farofa.","preco":"R$ 59,99","foto":"img/prato-37.webp"},
+{"id":"p38","cat":"exec","nome":"Combo de carnes","desc":"Picanha e carne de sol. Arroz branco, batatas fritas e farofa.","preco":"R$ 59,99","foto":"img/prato-38.webp"},
+{"id":"p39","cat":"exec","nome":"Strogonoff de carne ou frango","desc":"150 g. Arroz branco, batatas fritas e farofa.","preco":"R$ 59,99","foto":"img/prato-39.webp"},
+{"id":"p40","cat":"exec","nome":"Mistão de carnes","desc":"Picanha, carne de sol, peito de frango. Arroz branco, batatas fritas e farofa.","preco":"R$ 59,99","foto":"img/prato-40.webp"},
+{"id":"p41","cat":"exec","nome":"Peito de frango grelhado ou empanado","desc":"150 g. Arroz branco, batatas fritas e farofa.","preco":"R$ 59,99","foto":"img/prato-41.webp"},
+{"id":"p42","cat":"exec","nome":"Picanha à parmegiana","desc":"Arroz branco, batatas fritas e farofa.","preco":"R$ 59,99","foto":"img/prato-42.webp"},
+{"id":"p43","cat":"bebidas","nome":"Água","desc":"","preco":"Sem gás R$ 6,00 | Com gás R$ 7,00","foto":"img/prato-43.webp"},
+{"id":"p44","cat":"bebidas","nome":"Sucos","desc":"","preco":"500 ml R$ 25,00 | Jarra 1 L R$ 30,00","foto":"img/prato-44.webp"},
+{"id":"p45","cat":"bebidas","nome":"Refrigerante","desc":"Lata.","preco":"R$ 8,00","foto":"img/prato-45.webp"},
+{"id":"p46","cat":"bebidas","nome":"Drinks variados","desc":"Consulte as opções.","preco":"R$ 25,00","foto":"img/prato-46.webp"},
+{"id":"p47","cat":"bebidas","nome":"Caipirinha","desc":"","preco":"R$ 25,00","foto":"img/prato-47.webp"},
+{"id":"p48","cat":"bebidas","nome":"Cervejas","desc":"","preco":"Long neck R$ 15,00 | 600 ml a partir de R$ 15,00","foto":"img/prato-48.webp"}
+]}</script>
+<script src="app.js"></script>
+</body>
+</html>
