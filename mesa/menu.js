@@ -67,6 +67,8 @@ const BEBIDAS = [
   { id: 'drink', nome: 'Drinks Variados', preco: 25, dica: 'Qual drink?' },
   { id: 'caipirinha', nome: 'Caipirinha', preco: 25 },
   { id: 'longneck', nome: 'Cerveja Long Neck', preco: 15, dica: 'Qual marca?' },
-  { id: 'c600', nome: 'Cerveja 600ml', preco: 15, aPartir: true, dica: 'Qual marca?' },
+  { id: 'amstel600', nome: 'Cerveja Amstel 600ml', preco: 15 },
+  { id: 'original600', nome: 'Cerveja Original 600ml', preco: 18 },
+  { id: 'heineken600', nome: 'Cerveja Heineken 600ml', preco: 20 },
 ];
 const EXTRA = { nome: 'Extra de camarão 100g', preco: 19.99 };
