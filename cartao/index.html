@@ -24,6 +24,7 @@ dialog button{width:100%;min-height:50px;border-radius:12px;border:1px solid #7a
 <img class="logo" src="logo.webp" width="640" height="311" alt="">
 <h1>Fino Sabor Cearense</h1>
 <a class="b p" id="comanda" hidden><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500v19l2.300-1.500 2.400 1.500 2.300-1.500 2.300 1.500 2.400-1.500 2.300 1.500v-19zM9 8h6M9 12h6"/></svg><span><b id="cn"></b><small>Fazer e ver seus pedidos</small></span></a>
+<button class="b" id="wifi" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.8a10 10 0 0 1 13 0M9 16.4a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r=".9" fill="currentColor"/></svg><span><b>Wi-Fi grátis</b><small>Ver o nome da rede</small></span></button>
 <a class="b" href="../mesa/"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 2v5a3 3 0 0 0 6 0V2M7.500 2v20M17.500 22V2c-2 0-3.500 3-3.500 7v5h3.500"/></svg><span><b>Cardápio</b><small>Pratos, fotos e preços</small></span></a>
 <button class="b" id="rod" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 10V8M8 20.500h8"/></svg><span><b>Rodízio de camarão</b><small>O que vem e quanto custa</small></span></button>
 <a class="b" href="fino-sabor.vcf"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.500"/><path d="M12 8v6M9 11h6M11 19h2"/></svg><span><b>Salvar nosso número</b><small>(92) 98251-2101</small></span></a>
@@ -35,8 +36,11 @@ dialog button{width:100%;min-height:50px;border-radius:12px;border:1px solid #7a
 <p><strong>R$ 69,99 por pessoa</strong>Servido à vontade. Bebidas à parte.</p>
 <ul><li>Camarão empanado<li>Camarão ao alho e óleo<li>Vatapá de camarão<li>Risoto de camarão<li>Espaguete ao alho e óleo com camarão<li>Farofa de camarão<li>Penne com camarão ao molho branco<li>Pastéis de camarão<li>Pastéis de caranguejo<li>Bolinho de camarão</ul>
 <p>Crianças até 3 anos não pagam.<br>De 4 a 7 anos pagam R$ 35,00.</p><button type="button" data-x>Fechar</button></dialog>
+<dialog id="d" aria-labelledby="dt"><h2 id="dt">Wi-Fi grátis</h2>
+<p>Rede<strong>FINO_SABOR_CEARENSE</strong></p><p>Peça a senha à nossa equipe.</p><button type="button" data-x>Fechar</button></dialog>
 <script>
 {const $=i=>document.getElementById(i);
+$('wifi').onclick=()=>$('d').showModal();
 $('rod').onclick=()=>$('r').showModal();
 document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.matches('[data-x]'))d.close()});
 // Cartão numerado: #cartao-12-codigo. O final do endereço segue inteiro para a comanda.
