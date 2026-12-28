@@ -109,7 +109,10 @@ desenha();
 // Reserva: monta a mensagem e abre o WhatsApp
 $('r-data').min = agora().data;
 $('r-hora').innerHTML = '<option value="">Escolha</option>' + Array.from({ length: (FECHA - ABRE) * 2 - 1 }, (_, i) => `${ABRE + (i >> 1)}:${i % 2 ? '30' : '00'}`).map(h => `<option>${h}</option>`).join('');
-$('r-pessoas').innerHTML = '<option value="">Escolha</option>' + Array.from({ length: 12 }, (_, i) => `<option>${i + 1} ${i ? 'pessoas' : 'pessoa'}</option>`).join('') + '<option>Mais de 12 pessoas</option>';
+$('r-pessoas').oninput = () => { $('r-pessoas').value = $('r-pessoas').value.replace(/\D/g, ''); };
+// O iPhone mostra o campo de data vazio, sem texto: enquanto não há data, aparece "Escolha".
+const dataVazia = () => $('campo-data').classList.toggle('vazio', !$('r-data').value);
+$('r-data').addEventListener('input', dataVazia); $('r-data').addEventListener('change', dataVazia); dataVazia();
 function confere() {
   const d = $('r-data').value;
   if (!$('r-nome').value.trim()) return ['r-nome', 'Escreva seu nome.'];
@@ -117,14 +120,14 @@ function confere() {
   if (d < agora().data) return ['r-data', 'Essa data já passou.'];
   if (diaSemana(d) === FECHADO) return ['r-data', 'Não abrimos aos domingos. Escolha outro dia.'];
   if (!$('r-hora').value) return ['r-hora', 'Escolha o horário.'];
-  if (!$('r-pessoas').value) return ['r-pessoas', 'Diga quantas pessoas vão.'];
+  if (!+$('r-pessoas').value) return ['r-pessoas', 'Digite quantas pessoas vão.'];
 }
 $('enviar').onclick = e => {
   const erro = confere();
   $('erro').textContent = erro ? erro[1] : '';
   if (erro) { e.preventDefault(); $(erro[0]).focus(); return; }
   const obs = $('r-obs').value.trim();
-  $('enviar').href = zap(`Olá! Quero reservar uma mesa no Fino Sabor Cearense.\nNome: ${$('r-nome').value.trim()}\nData: ${$('r-data').value.split('-').reverse().join('/')}\nHorário: ${$('r-hora').value}\nPessoas: ${$('r-pessoas').value}${obs ? '\nObservação: ' + obs : ''}`);
+  $('enviar').href = zap(`Olá! Quero reservar uma mesa no Fino Sabor Cearense.\nNome: ${$('r-nome').value.trim()}\nData: ${$('r-data').value.split('-').reverse().join('/')}\nHorário: ${$('r-hora').value}\nPessoas: ${+$('r-pessoas').value}${obs ? '\nObservação: ' + obs : ''}`);
 };
 $('form-reserva').onsubmit = e => { e.preventDefault(); $('enviar').click(); };
 
