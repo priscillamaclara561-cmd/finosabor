@@ -1,6 +1,6 @@
 {
 const ZAP = '5592999718899';
-const FECHADO = 0; // domingo
+const SO_RESERVA = 0; // domingo
 const FECHA = 23;
 
 const $ = id => document.getElementById(id);
@@ -40,9 +40,9 @@ const diaSemana = iso => { const [a, m, d] = iso.split('-').map(Number); return 
 // Capa e preço do dia
 {
   const { data, hora } = agora(), dia = diaSemana(data);
-  if (dia !== FECHADO) {
+  if (dia !== SO_RESERVA) {
     $('aberto').textContent = hora >= FECHA ? 'Encerrado por hoje. Segunda a sábado, das 18h às 23h' : 'Hoje, das 18h às 23h';
-  } else $('aberto').textContent = 'Fechado aos domingos. Segunda a sábado, das 18h às 23h';
+  } else $('aberto').textContent = 'Aos domingos, somente com reserva feita até sábado';
 }
 // Vídeo da capa: toca sozinho e responde ao toque. Se o aparelho bloquear o vídeo,
 // entra a imagem animada, que roda em qualquer navegador.
