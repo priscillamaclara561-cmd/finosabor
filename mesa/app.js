@@ -1,5 +1,5 @@
 {
-const ZAP = '5592982512101';
+const ZAP = '5592999718899';
 const CHAVE = 'fino-pedido', VALIDADE = 5 * 3600e3; // o pedido guardado no celular vence em 5 horas
 const $ = id => document.getElementById(id);
 const rs = v => v ? 'R$ ' + v.toFixed(2).replace('.', ',') : 'Grátis';

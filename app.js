@@ -1,5 +1,5 @@
 {
-const ZAP = '5592982512101';
+const ZAP = '5592999718899';
 const FECHADO = 0; // domingo
 const ABRE = 18, FECHA = 23;
 

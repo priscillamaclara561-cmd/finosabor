@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Reserve sua mesa | Fino Sabor Cearense</title>
+<meta name="description" content="Escolha o dia, o horário e quantas pessoas. A reserva segue pronta para o nosso WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c0a07">
+<meta property="og:title" content="Reserve sua mesa no Fino Sabor Cearense">
+<meta property="og:description" content="Escolha o dia, o horário e quantas pessoas. Segunda a sábado, das 18h às 23h.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://priscillamaclara561-cmd.github.io/finosabor/reserva/">
+<meta property="og:image" content="https://priscillamaclara561-cmd.github.io/finosabor/img/reserva.jpg">
+<link rel="icon" href="../img/logo.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+body{padding-bottom:0}
+.so-reserva{display:block;width:min(220px,56vw);margin:0 auto;padding-top:24px}
+.so-reserva img{display:block;width:100%;height:auto}
+.reserva h1{margin:0}
+.fim{padding:8px 20px 40px;text-align:center}
+.fim a{color:inherit}
+</style>
+</head>
+<body>
+<a class="so-reserva" href="../"><img src="../img/logo.webp" alt="Fino Sabor Cearense, ver o site" width="640" height="320"></a>
+<main>
+<section class="reserva" id="reserva">
+  <div>
+    <h1>Reserve <em>sua mesa.</em></h1>
+    <p>Preencha e toque no botão. A mensagem abre pronta no WhatsApp e a equipe confirma a sua mesa.</p>
+    <p class="fone"><a target="_blank" rel="noopener" href="https://wa.me/5592999718899">(92) 99971-8899</a></p>
+    <p>Atendimento de segunda a sábado, das 18h às 23h. Em feriados, confirme o horário antes.</p>
+  </div>
+  <form id="form-reserva" novalidate>
+    <label for="r-nome">Seu nome<input id="r-nome" autocomplete="name" maxlength="80"></label>
+    <div class="dupla">
+      <label for="r-data">Data<input id="r-data" type="date"></label>
+      <label for="r-hora">Horário<select id="r-hora"></select></label>
+    </div>
+    <label for="r-pessoas">Quantas pessoas<select id="r-pessoas"></select></label>
+    <label for="r-obs">Observação (opcional)<input id="r-obs" maxlength="160" placeholder="Aniversário, cadeira de bebê..."></label>
+    <p class="erro" id="erro" role="alert"></p>
+    <a class="btn ouro" id="enviar" target="_blank" rel="noopener" href="https://wa.me/5592999718899">Enviar pelo WhatsApp</a>
+  </form>
+</section>
+</main>
+<p class="fim">Av. Prof. Nilton Lins, 219, Flores, Manaus<br><a href="../#cardapio">Ver o cardápio</a></p>
+<script>
+{
+const ZAP = '5592999718899';
+const FECHADO = 0; // domingo
+const ABRE = 18, FECHA = 23;
+const $ = id => document.getElementById(id);
+const zap = texto => `https://wa.me/${ZAP}?text=${encodeURIComponent(texto)}`;
+// Data e hora de Manaus, mesmo que o aparelho esteja em outro fuso.
+function agora() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Manaus', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { data: `${p.year}-${p.month}-${p.day}`, hora: +p.hour };
+}
+const diaSemana = iso => { const [a, m, d] = iso.split('-').map(Number); return new Date(a, m - 1, d).getDay(); };
+// Reserva: monta a mensagem e abre o WhatsApp
+$('r-data').min = agora().data;
+$('r-hora').innerHTML = '<option value="">Escolha</option>' + Array.from({ length: (FECHA - ABRE) * 2 - 1 }, (_, i) => `${ABRE + (i >> 1)}:${i % 2 ? '30' : '00'}`).map(h => `<option>${h}</option>`).join('');
+$('r-pessoas').innerHTML = '<option value="">Escolha</option>' + Array.from({ length: 12 }, (_, i) => `<option>${i + 1} ${i ? 'pessoas' : 'pessoa'}</option>`).join('') + '<option>Mais de 12 pessoas</option>';
+function confere() {
+  const d = $('r-data').value;
+  if (!$('r-nome').value.trim()) return ['r-nome', 'Escreva seu nome.'];
+  if (!d) return ['r-data', 'Escolha a data.'];
+  if (d < agora().data) return ['r-data', 'Essa data já passou.'];
+  if (diaSemana(d) === FECHADO) return ['r-data', 'Não abrimos aos domingos. Escolha outro dia.'];
+  if (!$('r-hora').value) return ['r-hora', 'Escolha o horário.'];
+  if (!$('r-pessoas').value) return ['r-pessoas', 'Diga quantas pessoas vão.'];
+}
+$('enviar').onclick = e => {
+  const erro = confere();
+  $('erro').textContent = erro ? erro[1] : '';
+  if (erro) { e.preventDefault(); $(erro[0]).focus(); return; }
+  const obs = $('r-obs').value.trim();
+  $('enviar').href = zap(`Olá! Quero reservar uma mesa no Fino Sabor Cearense.\nNome: ${$('r-nome').value.trim()}\nData: ${$('r-data').value.split('-').reverse().join('/')}\nHorário: ${$('r-hora').value}\nPessoas: ${$('r-pessoas').value}${obs ? '\nObservação: ' + obs : ''}`);
+};
+$('form-reserva').onsubmit = e => { e.preventDefault(); $('enviar').click(); };
+}
+</script>
+</body>
+</html>
