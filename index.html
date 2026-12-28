@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://priscillamaclara561-cmd.github.io/finosabor/img/rodizio.webp">
 <link rel="icon" href="img/logo.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap">
-<link rel="stylesheet" href="style.css?v=8491466f">
+<link rel="stylesheet" href="style.css?v=78a40e78">
 </head>
 <body>
 <header class="topo">
@@ -21,7 +21,7 @@
   <nav aria-label="Principal">
     <a href="#rodizio">Rodízio</a><a href="#em-casa">Em casa</a><a href="#cardapio">Cardápio</a><a href="#congelados">Congelados</a><a href="#ambiente">Ambiente</a><a href="#onde">Onde estamos</a>
   </nav>
-  <a class="btn ouro" href="#reserva">Reservar mesa</a>
+  <a class="btn ouro" target="_blank" rel="noopener" href="https://tally.so/r/Z9d9GA">Reservar mesa</a>
 </header>
 
 <main>
@@ -34,7 +34,7 @@
     <p>Rodízio de camarão, caranguejada e os sabores do Nordeste, à mesa em Flores, Manaus.</p>
     <p class="preco-hoje"><span id="rotulo-hoje">Rodízio promocional</span> <strong data-t="rodizio">R$ 69,99</strong> <span>por pessoa</span></p>
     <div class="botoes">
-      <a class="btn ouro" href="#reserva">Reservar mesa</a>
+      <a class="btn ouro" target="_blank" rel="noopener" href="https://tally.so/r/Z9d9GA">Reservar mesa</a>
       <a class="btn vazado" href="#cardapio">Ver cardápio</a>
     </div>
   </div>
@@ -54,7 +54,7 @@
       <li>Penne ao molho branco</li><li>Espaguete alho e óleo</li><li>Bolinho de camarão</li><li>Pastel de camarão</li><li>Pastel de caranguejo</li>
     </ul>
     <p class="criancas"><strong>Crianças:</strong> até 3 anos, grátis. De 4 a 7 anos, metade do valor. A partir de 8 anos, valor integral.</p>
-    <a class="btn ouro" href="#reserva">Reservar mesa</a>
+    <a class="btn ouro" target="_blank" rel="noopener" href="https://tally.so/r/Z9d9GA">Reservar mesa</a>
   </div>
 </section>
 
@@ -128,21 +128,15 @@
 <section class="reserva" id="reserva">
   <div>
     <h2>Reserve <em>sua mesa.</em></h2>
-    <p>Preencha e toque no botão. A mensagem abre pronta no WhatsApp e a equipe confirma a sua mesa.</p>
+    <p>Preencha o formulário com o dia, o horário e quantas pessoas. No fim, a sua reserva segue pronta para o nosso WhatsApp.</p>
     <p class="fone"><a target="_blank" rel="noopener" href="https://wa.me/5592999718899">(92) 99971-8899</a></p>
     <p>Atendimento de segunda a sábado, das 18h às 23h. Em feriados, confirme o horário antes.</p>
   </div>
-  <form id="form-reserva" novalidate>
-    <label for="r-nome">Seu nome<input id="r-nome" autocomplete="name" maxlength="80"></label>
-    <div class="dupla">
-      <label for="r-data">Data<span class="campo-data" id="campo-data"><input id="r-data" type="date" required></span></label>
-      <label for="r-hora">Horário<select id="r-hora"></select></label>
-    </div>
-    <label for="r-pessoas">Quantas pessoas<input id="r-pessoas" inputmode="numeric" maxlength="3" placeholder="Digite o número" autocomplete="off"></label>
-    <label for="r-obs">Observação (opcional)<input id="r-obs" maxlength="160" placeholder="Aniversário, cadeira de bebê..."></label>
-    <p class="erro" id="erro" role="alert"></p>
-    <a class="btn ouro" id="enviar" target="_blank" rel="noopener" href="https://wa.me/5592999718899">Enviar pelo WhatsApp</a>
-  </form>
+  <div class="sinal">
+    <h3>Sinal de R$&nbsp;100,00 por Pix</h3>
+    <p>O valor é descontado integralmente da sua conta no dia. A chave Pix está no formulário, e é lá que você anexa o comprovante.</p>
+    <a class="btn ouro" target="_blank" rel="noopener" href="https://tally.so/r/Z9d9GA">Reservar mesa</a>
+  </div>
 </section>
 
 <section class="onde" id="onde">
@@ -167,7 +161,7 @@
 </footer>
 
 <nav class="barra" aria-label="Atalhos">
-  <a href="#cardapio">Cardápio</a><a href="#reserva" class="forte">Reservar</a><a target="_blank" rel="noopener" href="https://wa.me/5592999718899">WhatsApp</a>
+  <a href="#cardapio">Cardápio</a><a target="_blank" rel="noopener" href="https://tally.so/r/Z9d9GA" class="forte">Reservar</a><a target="_blank" rel="noopener" href="https://wa.me/5592999718899">WhatsApp</a>
 </nav>
 
 <dialog id="janela" aria-labelledby="j-nome">
@@ -231,6 +225,6 @@
 {"id":"p47","cat":"bebidas","nome":"Caipirinha","desc":"","preco":"R$ 25,00","foto":"img/prato-47.webp"},
 {"id":"p48","cat":"bebidas","nome":"Cervejas","desc":"","preco":"Long neck R$ 15,00 | Amstel 600 ml R$ 15,00 | Original 600 ml R$ 18,00 | Heineken 600 ml R$ 20,00","foto":"img/prato-48.webp"}
 ]}</script>
-<script src="app.js?v=133ac652"></script>
+<script src="app.js?v=b8f0e1c7"></script>
 </body>
 </html>
