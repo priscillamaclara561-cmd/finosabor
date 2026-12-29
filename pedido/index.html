@@ -96,7 +96,7 @@ a{color:var(--claro)}
   <p id="nota" role="status"></p>
   <button type="button" id="seguir">Continuar</button>
 </div></div>
-<script src="produtos.js"></script>
+<script>document.write('<script src="produtos.js?' + Math.floor(Date.now() / 60000) + '"><\/script>');</script>
 <script>
 const FORM = 'https://tally.so/r/rDVVNR';
 const $ = id => document.getElementById(id);
