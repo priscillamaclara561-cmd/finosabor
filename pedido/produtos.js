@@ -1,3 +1,6 @@
+// Taxa de entrega fixa, em reais, somada em todo pedido.
+const ENTREGA = 20;
+
 // Produtos do link de pedido. Para mudar preço, foto ou produto, edite só este arquivo.
 // un: 'kg' ou 'unidade'. O cliente digita a quantidade que quiser.
 // preco: valor de 1 kg ou de 1 unidade. Sem preço, a página mostra "Consulte o valor".
