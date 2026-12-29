@@ -3,19 +3,145 @@
 <head>
 <meta charset="utf-8">
 <title>Faça seu pedido | Fino Sabor Cearense</title>
+<meta name="description" content="Escolha os produtos pela foto e envie o pedido pelo WhatsApp.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1c0a07">
 <meta property="og:title" content="Faça seu pedido no Fino Sabor Cearense">
-<meta property="og:description" content="Preencha seus dados e envie o pedido pelo WhatsApp.">
+<meta property="og:description" content="Escolha os produtos pela foto e envie o pedido pelo WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://priscillamaclara561-cmd.github.io/finosabor/pedido/">
 <meta property="og:image" content="https://priscillamaclara561-cmd.github.io/finosabor/img/reserva.jpg">
-<meta http-equiv="refresh" content="0;url=https://tally.so/r/rDVVNR">
-<script>location.replace('https://tally.so/r/rDVVNR')</script>
+<link rel="icon" href="../img/logo.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:ital@0;1&display=swap">
+<style>
+:root{color-scheme:dark;--fundo:#1c0a07;--caixa:#2c100b;--ouro:#e3bb72;--claro:#ffdf95;--creme:#f8ead5;--tinta:#241006}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fundo);color:var(--creme);font:16px/1.5 Montserrat,system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:16px 16px 210px}
+.logo{display:block;width:150px;height:auto;margin:0 auto 8px}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;color:#fff;margin:0}
+h1{font-size:32px;line-height:1.15;text-align:center}
+h1 em{color:var(--ouro)}
+h2{font-size:25px;margin:28px 0 12px}
+p{margin:0}
+.intro{text-align:center;margin-top:6px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+article,.caixa{background:var(--caixa);border:1px solid #e3bb7255;border-radius:16px;overflow:hidden}
+article.tem{border-color:var(--claro);box-shadow:0 0 0 1px var(--claro)}
+article img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.dentro,.caixa{padding:14px 16px 16px}
+h3{font-size:18px;line-height:1.3;color:#fff;margin:0 0 2px}
+.preco{color:var(--claro);font-size:20px;font-weight:700;margin:8px 0 12px}
+.preco small{font-size:14px;font-weight:400;color:var(--creme)}
+.qtd{display:flex;align-items:center;gap:8px}
+button{font:700 16px Montserrat,system-ui,sans-serif;cursor:pointer;border-radius:99px;min-height:48px}
+.qtd button{width:48px;flex:none;font-size:24px;line-height:1;background:none;color:var(--claro);border:1px solid var(--ouro);padding:0}
+.qtd input{width:76px;text-align:center;font-weight:700}
+input,textarea{padding:11px;border:1px solid #e3bb7299;border-radius:12px;background:var(--fundo);color:#fff;font:inherit;min-height:48px}
+textarea{width:100%;min-height:88px;resize:vertical;display:block;margin-top:8px}
+::placeholder{color:#cdb39c;opacity:1}
+label{font-weight:600}
+.caixa{margin-top:20px}
+.caixa button{background:none;color:var(--claro);border:1px solid var(--ouro);padding:8px 20px;margin-top:12px}
+:focus-visible{outline:2px solid var(--claro);outline-offset:2px}
+a{color:var(--claro)}
+.barra{position:fixed;inset:auto 0 0;background:#120605;border-top:1px solid var(--ouro);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.barra>div{max-width:828px;margin:auto}
+#resumo{display:flex;justify-content:space-between;gap:12px;font-weight:700;color:#fff}
+#nota{font-size:14px;margin:2px 0 10px}
+#seguir{width:100%;min-height:54px;border:0;background:#25d366;color:#06210f;font-size:17px}
+</style>
 </head>
-<body style="margin:0;padding:60px 20px;background:#1c0a07;color:#f8ead5;font:18px/1.6 system-ui,sans-serif;text-align:center">
-<p>Abrindo o pedido...</p>
-<p><a style="color:#ffdf95" href="https://tally.so/r/rDVVNR">Toque aqui se não abrir</a></p>
+<body>
+<main>
+<img class="logo" src="../img/logo.webp" alt="Fino Sabor Cearense" width="640" height="320">
+<h1>Faça seu <em>pedido</em></h1>
+<p class="intro">Escolha pela foto e diga a quantidade.</p>
+<div id="lista"></div>
+<div class="caixa">
+  <label for="obs">Quer outro produto ou tem alguma observação?</label>
+  <textarea id="obs" maxlength="500" placeholder="Escreva aqui o produto e a quantidade"></textarea>
+</div>
+<div class="caixa">
+  <h3>Localização da entrega</h3>
+  <p id="loc-texto" role="status">Está no endereço da entrega? Toque no botão para mandar sua localização junto com o pedido.</p>
+  <button type="button" id="local">Usar minha localização</button>
+</div>
+</main>
+<div class="barra"><div>
+  <p id="resumo"><span id="itens"></span><span id="total"></span></p>
+  <p id="nota" role="status"></p>
+  <button type="button" id="seguir">Continuar</button>
+</div></div>
+<script src="produtos.js"></script>
+<script>
+const FORM = 'https://tally.so/r/rDVVNR';
+const $ = id => document.getElementById(id);
+const real = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const numero = n => n.toLocaleString('pt-BR', { maximumFractionDigits: 3 });
+const itens = PRODUTOS.flatMap(s => s.itens);
+const qtd = {};
+let mapa = '';
+const NOTA = 'A loja confirma o total com a entrega.';
+
+$('lista').innerHTML = PRODUTOS.filter(s => s.itens.length).map(s => `<h2>${s.secao}</h2><div class="grade">${s.itens.map(p => `
+<article id="p-${p.id}"><img src="${p.foto}" alt="${p.nome}"><div class="dentro">
+<h3>${p.nome}</h3><p>${p.desc || ''}</p>
+<p class="preco">${p.preco ? `${real(p.preco)} <small>${p.un === 'kg' ? 'o kg' : 'cada'}</small>` : 'Consulte o valor'}</p>
+<div class="qtd"><button type="button" data-id="${p.id}" data-d="-1" aria-label="Tirar ${p.nome}">−</button>
+<input id="q-${p.id}" data-id="${p.id}" inputmode="${p.un === 'kg' ? 'decimal' : 'numeric'}" placeholder="0" maxlength="6" autocomplete="off" aria-label="Quantidade de ${p.nome}">
+<button type="button" data-id="${p.id}" data-d="1" aria-label="Pôr mais ${p.nome}">+</button><span>${p.un === 'kg' ? 'kg' : 'un.'}</span></div>
+</div></article>`).join('')}</div>`).join('');
+
+function mostra() {
+  const sel = itens.filter(p => qtd[p.id] > 0);
+  for (const p of itens) $('p-' + p.id).classList.toggle('tem', qtd[p.id] > 0);
+  $('itens').textContent = sel.length ? `${sel.length} ${sel.length > 1 ? 'produtos' : 'produto'}` : 'Nenhum produto escolhido';
+  const soma = sel.reduce((t, p) => t + Math.round((p.preco || 0) * qtd[p.id] * 100), 0) / 100;
+  $('total').textContent = soma ? real(soma) : '';
+  $('nota').textContent = NOTA;
+  return { sel, soma };
+}
+const le = (p, s) => {
+  const n = parseFloat(s.replace(',', '.')) || 0;
+  return Math.min(999, Math.max(0, p.un === 'kg' ? Math.round(n * 1000) / 1000 : Math.floor(n)));
+};
+$('lista').addEventListener('input', e => {
+  const p = itens.find(x => x.id === e.target.dataset.id);
+  qtd[p.id] = le(p, e.target.value); mostra();
+});
+$('lista').addEventListener('change', e => { const n = qtd[e.target.dataset.id]; e.target.value = n ? numero(n) : ''; });
+$('lista').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const p = itens.find(x => x.id === b.dataset.id);
+  qtd[p.id] = Math.min(999, Math.max(0, Math.round(((qtd[p.id] || 0) + +b.dataset.d) * 1000) / 1000));
+  $('q-' + p.id).value = qtd[p.id] ? numero(qtd[p.id]) : ''; mostra();
+});
+$('local').onclick = () => {
+  const falhou = () => { $('local').disabled = false; $('loc-texto').textContent = 'Não consegui pegar sua localização. Continue o pedido e mande a localização pelo WhatsApp no final.'; };
+  if (!navigator.geolocation) return falhou();
+  $('local').disabled = true;
+  $('loc-texto').textContent = 'Buscando sua localização. Se o celular perguntar, toque em Permitir.';
+  navigator.geolocation.getCurrentPosition(g => {
+    const { latitude, longitude, accuracy } = g.coords;
+    if (accuracy > 200) return falhou();
+    $('local').disabled = false;
+    mapa = `https://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`;
+    $('local').textContent = 'Atualizar localização';
+    $('loc-texto').innerHTML = `Localização incluída no pedido. <a href="${mapa}" target="_blank" rel="noopener">Conferir no mapa</a>`;
+  }, falhou, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+};
+$('seguir').onclick = () => {
+  const { sel, soma } = mostra(), obs = $('obs').value.trim();
+  if (!sel.length && !obs) { $('nota').textContent = 'Escolha um produto e a quantidade para continuar.'; return; }
+  const linhas = sel.map(p => `${numero(qtd[p.id])} ${p.un === 'kg' ? 'kg de' : 'x'} ${p.nome}${p.preco ? ` (${real(Math.round(p.preco * qtd[p.id] * 100) / 100)})` : ' (valor a confirmar)'}`);
+  if (soma) linhas.push(`Total dos produtos: ${real(soma)}`);
+  if (obs) linhas.push(`Observação: ${obs}`);
+  const texto = linhas.join('\n').replace(/\u00a0/g, ' ');
+  location.href = `${FORM}?pedido=${encodeURIComponent(texto)}&local=${encodeURIComponent(mapa || 'vou enviar aqui em seguida')}`;
+};
+mostra();
+</script>
 </body>
 </html>
