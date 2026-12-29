@@ -99,9 +99,10 @@ function mostra() {
   for (const p of itens) $('p-' + p.id).classList.toggle('tem', qtd[p.id] > 0);
   $('itens').textContent = sel.length ? `${sel.length} ${sel.length > 1 ? 'produtos' : 'produto'}` : 'Nenhum produto escolhido';
   const soma = sel.reduce((t, p) => t + Math.round((p.preco || 0) * qtd[p.id] * 100), 0) / 100;
-  $('total').textContent = soma ? real(soma) : '';
+  const falta = sel.some(p => !p.preco);
+  $('total').textContent = soma ? real(soma) + (falta ? ' + a confirmar' : '') : falta ? 'Valor a confirmar' : '';
   $('nota').textContent = NOTA;
-  return { sel, soma };
+  return { sel, soma, falta };
 }
 const le = (p, s) => {
   const n = parseFloat(s.replace(',', '.')) || 0;
@@ -133,10 +134,10 @@ $('local').onclick = () => {
   }, falhou, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
 };
 $('seguir').onclick = () => {
-  const { sel, soma } = mostra(), obs = $('obs').value.trim();
+  const { sel, soma, falta } = mostra(), obs = $('obs').value.trim();
   if (!sel.length && !obs) { $('nota').textContent = 'Escolha um produto e a quantidade para continuar.'; return; }
   const linhas = sel.map(p => `${numero(qtd[p.id])} ${p.un === 'kg' ? 'kg de' : 'x'} ${p.nome}${p.preco ? ` (${real(Math.round(p.preco * qtd[p.id] * 100) / 100)})` : ' (valor a confirmar)'}`);
-  if (soma) linhas.push(`Total dos produtos: ${real(soma)}`);
+  if (soma) linhas.push(`Total dos produtos: ${real(soma)}${falta ? ' + valor a confirmar' : ''}`);
   if (obs) linhas.push(`Observação: ${obs}`);
   const texto = linhas.join('\n').replace(/\u00a0/g, ' ');
   location.href = `${FORM}?pedido=${encodeURIComponent(texto)}&local=${encodeURIComponent(mapa || 'vou enviar aqui em seguida')}`;
